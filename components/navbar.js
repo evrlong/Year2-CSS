@@ -5,6 +5,7 @@ export function loadNavbar() {
       document.querySelector('#navbar-container').innerHTML = html;
       setupMenuToggle();
       updateNavbar();
+      markActivePage();
     })
     .catch((error) => {
       console.error('Error loading navbar:', error);
@@ -18,6 +19,43 @@ function setupMenuToggle() {
   menuToggle.addEventListener('click', () => {
     mobileMenu.classList.toggle('hidden');
   });
+}
+
+// Detekterer hvilken side brukeren er på og markerer lenken som aktiv
+function markActivePage() {
+  const currentUrl = window.location.pathname;
+  
+  // Desktop links
+  const profileLink = document.getElementById('profile-link');
+  const feedLink = document.getElementById('feed-link');
+  
+  // Mobile links
+  const mobileProfileLink = document.getElementById('mobile-profile-link');
+  const mobileFeedLink = document.getElementById('mobile-feed-link');
+  
+  // Fjern alle aktive markerings-klasser først
+  [profileLink, feedLink, mobileProfileLink, mobileFeedLink].forEach(link => {
+    if (link) {
+      link.classList.remove('text-blue-600', 'font-bold', 'underline', 'bg-blue-200');
+    }
+  });
+  
+  // Legg til aktiv styling basert på nåværende side
+  if (currentUrl.includes('/profile/') || currentUrl.includes('/viewprofile/')) {
+    if (profileLink) {
+      profileLink.classList.add('text-blue-600', 'font-bold', 'underline');
+    }
+    if (mobileProfileLink) {
+      mobileProfileLink.classList.add('bg-blue-200');
+    }
+  } else if (currentUrl.includes('/feed/')) {
+    if (feedLink) {
+      feedLink.classList.add('text-blue-600', 'font-bold', 'underline');
+    }
+    if (mobileFeedLink) {
+      mobileFeedLink.classList.add('bg-blue-200');
+    }
+  }
 }
 
 // Definer toggleVisibility utenfor updateNavbar
