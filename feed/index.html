@@ -1,170 +1,310 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script
-      src="https://kit.fontawesome.com/2b623f016d.js"
-      crossorigin="anonymous"
-    ></script>
-    <title>Feed</title>
-    <link href="../css/style.css" rel="stylesheet" />
-    <link rel="icon" href="img/favicon_io/favicon.ico" type="image/x-icon" />
-  </head>
 
-  <body class="bg-gradient-to-br from-blue-400 to-blue-900 min-h-screen">
-    <header>
-      <!-- Navbar.html -->
-      <div id="navbar-container"></div>
-    </header>
-    <main class="container flex justify-center flex-col sm:flex-row h-full p-8">
-      <!-- Hidden popups -->
-      <div
-        id="popup"
-        class="hidden fixed top-0 left-0 w-screen h-screen bg-gray-700 bg-opacity-80 flex items-center justify-center z-50"
-      >
-        <!-- Edit post-->
-        <div
-          id="editPostForm"
-          class="bg-white rounded-lg shadow-lg p-8 w-96 h-auto"
-        >
-          <div class="flex justify-between items-center mb-4">
-            <h2 class="text-xl font-semibold">Edit Post</h2>
-            <button
-              id="closePopupBtn"
-              class="text-gray-500 hover:text-gray-800"
-            >
-              <i class="fa-solid fa-xmark text-2xl"></i>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/2b623f016d.js" crossorigin="anonymous"></script>
+    <title>SOME | FEED</title>
+    <link href="../css/style.css" rel="stylesheet">
+    <link rel="icon" href="img/favicon_io/favicon.ico" type="image/x-icon">
+
+</head>
+
+<body class="bg-gradient-to-br from-blue-400 to-blue-900 h-auto flex flex-col items-center justify-center">
+    <!-- Navbar -->
+    <nav class="bg-blue-100 shadow-md p-1 relative min-w-full">
+        <div class="container mx-auto flex justify-between items-center px-4 ">
+            <a href="../index.html">
+                <img src="../img/logo.png" alt="logo" class="h-20 w-20 p-1">
+            </a>
+            <button id="menu-toggle" class="text-2xl text-gray-700 md:hidden">
+                ☰
             </button>
-          </div>
-
-          <input
-            id="editPostTitle"
-            type="text"
-            placeholder="Title"
-            class="border border-green-600 rounded-lg p-2 w-full h-10 my-2 focus:outline-none focus:ring focus:border-green-400"
-          />
-          <textarea
-            id="editPostBody"
-            placeholder="Enter text..."
-            class="border border-green-600 rounded-lg p-2 w-full h-32 my-2 focus:outline-none focus:ring focus:border-green-400"
-          ></textarea>
-
-          <input
-            id="editPostImageUrl"
-            type="url"
-            placeholder="Image URL"
-            class="border border-green-600 rounded-lg p-2 w-full h-10 my-2 focus:outline-none focus:ring focus:border-green-400"
-          />
-
-          <button
-            id="deletePostBtn"
-            type="button"
-            class="bg-red-500 font-semibold px-2 py-3 rounded-lg shadow-md w-full text-white hover:bg-red-400"
-          >
-            Delete Post
-          </button>
-          <button
-            id="saveEditBtn"
-            type="button"
-            class="bg-green-500 font-semibold px-2 py-3 rounded-lg shadow-md w-full text-white hover:bg-blue-400"
-          >
-            Save Changes
-          </button>
-        </div>
-      </div>
-      <!-- Left column(Create post)-->
-      <div class="sm:min-w-max flex flex-col rounded-lg h-full">
-        <!-- Toggle button -->
-        <button
-          id="createPostBtn"
-          class="bg-blue-600 text-white min-w-max text-sm font-semibold px-4 py-2 rounded-lg shadow-md mb-4 hover:bg-green-600"
-        >
-          Create New Post
-        </button>
-
-        <!-- Post form -->
-        <div
-          id="postForm"
-          class="bg-blue-100 sm:min-w-max flex flex-col p-8 shadow-md rounded-lg h-full mb-4 hidden"
-        >
-          <div id="imageUrlContainer">
-            <input
-              id="postImageUrl"
-              type="ur"
-              placeholder="Image URL"
-              class="border border-green-600 rounded-lg p-2 w-full h-10 my-2 focus:outline-none focus:ring focus:border-green-400"
-            />
-          </div>
-
-          <input
-            id="postTitle"
-            type="text"
-            placeholder="Title"
-            class="border border-green-600 rounded-lg p-2 w-full h-10 my-2 focus:outline-none focus:ring focus:border-green-400"
-          />
-
-          <textarea
-            id="postBody"
-            placeholder="Enter text..."
-            class="border border-green-600 rounded-lg p-2 w-full h-32 my-2 focus:outline-none focus:ring focus:border-green-400"
-          ></textarea>
-
-          <button
-            id="submitPostBtn"
-            type="button"
-            class="bg-green-500 font-semibold px-2 py-3 rounded-lg shadow-md w-full text-white hover:bg-blue-400"
-          >
-            Post
-          </button>
-        </div>
-      </div>
-      <!-- Searchbar and -->
-      <div>
-        <!-- Right column(activty) -->
-        <div
-          class="bg-blue-100 flex flex-wrap shadow-md rounded-lg h-auto p-4 p-1 sm:mt-0 sm:ml-10"
-        >
-          <div
-            class="container w-full min-w-min flex flex-wrap justify-between items-center mx-0.5"
-          >
-            <input
-              type="text"
-              id="searchInput"
-              placeholder="Search"
-              class="border border-green-600 rounded p-1 w-28 h-5 text-[12px] focus:outline-none focus:ring focus:border-green-400 my-2 sm:my-0"
-            />
-
-            <select
-              class="border border-green-600 rounded w-24 focus:outline-none text-[12px] text-gray-700 focus:ring focus:border-green-400 sm:justify-end"
-              id="filterSelect"
-            >
-              <option value="date">Date</option>
-              <option value="comments">Comments</option>
-              <option value="likes">Likes</option>
-            </select>
-          </div>
+            <ul id="menu" class="hidden md:flex text-md text-gray-700 space-x-6 sticky top-0">
+                <li><a href="../profile/index.html" class="hover:text-blue-500  hover:underline">Profile</a></li>
+                <li><a href="index.html" class="hover:text-blue-500 hover:underline">Feed</a></li>
+                <li><a href="../index.html" class="hover:text-blue-500 hover:underline">Log out</a></li>
+            </ul>
         </div>
 
-        <div
-          id="postContainer"
-          class="bg-blue-100 flex flex-wrap shadow-md rounded-lg h-auto justify-center sm:p-8 p-1 mt-2 sm:ml-10 lg:justify-between"
-        ></div>
-        <p id="noResults" class="hidden text-center text-gray-500 mt-4">
-          Ingen treff.
-        </p>
-        <div class="flex justify-center mt-4">
-          <button
-            id="loadMoreBtn"
-            class="bg-blue-600 text-white min-w-max text-sm font-semibold px-4 py-2 rounded-lg shadow-md mb-4 list-none cursor-pointer hover:bg-green-600"
-          >
-            Last mer
-            <i class="fa-solid fa-circle-down p-1"></i>
-          </button>
+        <!-- Mobilmeny -->
+        <ul id="mobile-menu"
+            class=" hidden absolute left-0 top-full w-full bg-blue-100 shadow-md flex-col text-gray-700 text-center space-y-4 p-2 p-4 pb-8 md:hidden ">
+            <li><a href="/profile/index.html" class="block p-2 hover:bg-blue-200 flex justify-center flex-col"><i
+                        class="fa-solid fa-user text-xs text-green-400 drop-shadow"></i>Profile</a></li>
+            <li><a href="/feed/index.html" class="block p-2 hover:bg-blue-200 flex justify-center flex-col"><i
+                        class="fa-solid fa-rss text-xs text-green-400 drop-shadow"></i>Feed</a></li>
+            <li><a href="/index.html" class="block p-2 hover:bg-blue-200 flex justify-center flex-col"><i
+                        class="fa-solid fa-right-from-bracket text-xs text-red-400 drop-shadow"></i>Log Out</a></li>
+
+        </ul>
+    </nav>
+
+
+
+    <main class="container flex justify-center flex-col sm:flex-row h-full p-8">
+        <!-- Left column(Create post)-->
+        <div class="  sm:min-w-max flex flex-col rounded-lg h-full rounded-[3px] ">
+            <details class="group">
+                <!-- Button to toggle post form -->
+                <summary
+                    class="p-4 my-2 shadow-md text-gray-100 font-medium bg-gradient-to-r from-blue-400 to-green-400 bg-[length:200%_100%] bg-left hover:bg-right transition-all duration-500 ease-in-out rounded-[3px] hover:shadow-lg cursor-pointer">
+                    Create New Post
+                </summary>
+
+
+
+                <!-- Post form -->
+                <div class="bg-blue-100 sm:min-w-max flex flex-col p-8 shadow-md rounded-[3px] h-full mb-4 ">
+
+                    <button
+                        class="border-2 border-green-400 flex items-center justify-between w-full px-4 py-2 rounded-[3px] shadow-md hover:border-blue-400">
+                        <span class="text-gray-500 ">Add photo</span>
+                        <i class="fa-regular fa-image text-xl text-gray-500"></i>
+                    </button>
+
+                    <textarea placeholder="Enter text..."
+                        class="border border-green-600 rounded-[3px] p-2 w-full h-32 my-4 focus:outline-none focus:ring focus:border-green-400"></textarea>
+
+                    <button
+                        class="bg-green-500 font-semibold px-2 py-3 rounded-[3px] shadow-md w-full text-white hover:bg-blue-400">
+                        Post
+                    </button>
+                </div>
+            </details>
         </div>
-      </div>
+        <!-- Searchbar and -->
+        <div>
+            <!-- Right column(activty) -->
+            <div class=" bg-blue-100 flex flex-wrap shadow-md rounded-[3px] h-auto  p-4 p-1 sm:mt-0
+        sm:ml-10">
+
+                <div class="container w-full min-w-min flex flex-wrap justify-between items-center mx-0.5 ">
+
+                    <input type="text" placeholder="Search"
+                        class="border border-green-600 rounded p-1 w-28 h-5 text-[12px] focus:outline-none focus:ring focus:border-green-400 my-2 sm:my-0">
+
+
+                    <select
+                        class="border border-green-600 rounded  w-24 focus:outline-none text-[12px] text-gray-700 focus:ring focus:border-green-400 sm:justify-end">
+                        <option value="date">Date</option>
+                        <option value="comments">Comments</option>
+                        <option value="likes">Likes</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class=" bg-blue-100 flex flex-wrap shadow-md rounded-lg h-auto justify-center sm:p-8 p-1 mt-2  
+                sm:ml-10 lg:justify-between">
+
+
+                <div class="bg-white min-h-52 w-140 m-4 shadow-md rounded-lg w-60">
+                    <div class="bg-white rounded-t-md p-2 flex justify-between items-center text-xs">
+                        <img src="../img/profile/man1.png" alt="profile picture of SamFe1999"
+                            class="bg-blue-100 shadow-md rounded-full h-7 w-7 object-cover">
+                        05.08.2025
+                    </div>
+                    <img src="../img/content/eiffeltower.png" alt="picture of man looking at the eiffel tower"
+                        class=" h-40 w-full w-3 mx-auto object-cover ring-green-500">
+                    <div class="bg-white py-1 rounded-b-md">
+                        <div>
+                            <i class="fa-solid fa-heart fa-sm px-0.5 pl-4 text-red-600"></i>
+                            <i class="fa-regular fa-comment fa-sm px-0.5"></i>
+                            <div class="flex flex-row">
+                                <p class="text-[12px] px-0.5 py-1 pl-4"><span
+                                        class=" pr-1 font-bold">@SamFe1999:</span>Lorem
+                                    ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                                    in aliquam odio. Suspendisse et turpis at turpis sagittis sagittis. Donec semper
+                                    tellus
+                                    et tortor dictum efficitur.</p>
+
+                            </div>
+
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white min-h-52 w-140 m-4 shadow-md rounded-lg w-60">
+                    <div class="bg-white rounded-t-md p-2 flex justify-between items-center text-xs">
+                        <img src="../img/profile/woman1.png" alt="profile picture of JaneKel01"
+                            class="bg-blue-100 shadow-md rounded-full h-7 w-7 object-cover">
+                        23.07.2025
+                    </div>
+                    <img src="../img/content/spain.png" alt="Picture of a girl playing on the beach"
+                        class=" h-40 w-full w-3 mx-auto object-cover ring-green-500">
+                    <div class="bg-white py-1 rounded-b-md">
+                        <i class="fa-regular fa-heart fa-sm px-0.5 pl-4 "></i>
+                        <i class="fa-regular fa-comment fa-sm px-0.5"></i>
+                        <div class="flex flex-row">
+                            <p class="text-[12px] px-0.5 py-1 pl-4"><span
+                                    class=" pr-1 font-bold">@JaneKel01:</span>Lorem
+                                ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                                in aliquam odio. Suspendisse et turpis at turpis sagittis sagittis. Donec semper tellus
+                                et tortor dictum efficitur.</p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white min-h-52 w-140 m-4 shadow-md rounded-lg w-60">
+                    <div class="bg-white rounded-t-md p-2 flex justify-between items-center text-xs">
+                        <img src="../img/profile/woman2.png" alt="profile picture of CoffeL0v3r"
+                            class="bg-blue-100 shadow-md rounded-full h-7 w-7 object-cover">
+                        11.07.2024
+                    </div>
+                    <img src="../img/content/food.png" alt="Picture of a woman eatin on a restaurant"
+                        class=" h-40 w-full w-3 mx-auto object-cover ring-green-500">
+                    <div class="bg-white py-1 rounded-b-md">
+                        <i class="fa-solid fa-heart fa-sm px-0.5 pl-4 text-red-600"></i>
+                        <i class="fa-regular fa-comment fa-sm px-0.5"></i>
+                        <div class="flex flex-row">
+                            <p class="text-[12px] px-0.5 py-1 pl-4"><span
+                                    class=" pr-1 font-bold">@CoffeL0v3r:</span>Lorem
+                                ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                                in aliquam odio. Suspendisse et turpis at turpis sagittis sagittis. Donec semper tellus
+                                et tortor dictum efficitur.</p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white min-h-52 w-140 m-4 shadow-md rounded-lg w-60">
+                    <div class="bg-white rounded-t-md p-2 flex justify-between items-center text-xs">
+                        <img src="../img/profile/man2.png" alt="profile picture of Jack1337"
+                            class="bg-blue-100 shadow-md rounded-full h-7 w-7 object-cover">
+                        07.07.2024
+                    </div>
+                    <img src="../img/content/dogwalk.png" alt="picture of a a man walking a dog along a promenade"
+                        class=" h-40 w-full w-3 mx-auto object-cover ring-green-500">
+                    <div class="bg-white py-1 rounded-b-md">
+                        <i class="fa-solid fa-heart fa-sm px-0.5 pl-4 text-red-600"></i>
+                        <i class="fa-regular fa-comment fa-sm px-0.5"></i>
+                        <div class="flex flex-row">
+                            <p class="text-[12px] px-0.5 py-1 pl-4"><span class=" pr-1 font-bold">@Jack1337:</span>Lorem
+                                ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                                in aliquam odio. Suspendisse et turpis at turpis sagittis sagittis. Donec semper tellus
+                                et tortor dictum efficitur.</p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white min-h-52 w-140 m-4 shadow-md rounded-lg w-60">
+                    <div class="bg-white rounded-t-md p-2 flex justify-between items-center text-xs">
+                        <img src="../img/profile/man3.png" alt="profile picture of MUFC4evr"
+                            class="bg-blue-100 shadow-md rounded-full h-7 w-7 object-cover">
+                        18.05.2024
+                    </div>
+                    <img src="../img/content/football.png" alt="Picture from the stand during a football match"
+                        class=" h-40 w-full w-3 mx-auto object-cover ring-green-500">
+                    <div class="bg-white py-1 rounded-b-md">
+                        <i class="fa-regular fa-heart fa-sm px-0.5 pl-4 "></i>
+                        <i class="fa-regular fa-comment fa-sm px-0.5"></i>
+                        <div class="flex flex-row">
+                            <p class="text-[12px] px-0.5 py-1 pl-4"><span class=" pr-1 font-bold">@MUFC4evr:</span>Lorem
+                                ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                                in aliquam odio. Suspendisse et turpis at turpis sagittis sagittis. Donec semper tellus
+                                et tortor dictum efficitur.</p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white min-h-52 w-140 m-4 shadow-md rounded-lg w-60">
+                    <div class="bg-white rounded-t-md p-2 flex justify-between items-center text-xs">
+                        <img src="../img/profile/woman3.png" alt="profile picture of SusanB94"
+                            class="bg-blue-100 shadow-md rounded-full h-7 w-7 object-cover">
+                        06.03.2024
+                    </div>
+                    <img src="../img/content/roadtrip1.png" alt="Picture of a woman driving a car on a roadtrip"
+                        class=" h-40 w-full w-3 mx-auto object-cover ring-green-500">
+                    <div class="bg-white py-1 rounded-b-md">
+                        <i class="fa-solid fa-heart fa-sm px-0.5 pl-4 text-red-600"></i>
+                        <i class="fa-regular fa-comment fa-sm px-0.5"></i>
+                        <div class="flex flex-row">
+                            <p class="text-[12px] px-0.5 py-1 pl-4"><span class=" pr-1 font-bold">@SusanB94:</span>Lorem
+                                ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                                in aliquam odio. Suspendisse et turpis at turpis sagittis sagittis. Donec semper tellus
+                                et tortor dictum efficitur.</p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white min-h-52 w-140 m-4 shadow-md rounded-lg w-60">
+                    <div class="bg-white rounded-t-md p-2 flex justify-between items-center text-xs">
+                        <img src="../img/profile/woman4.png" alt="profile picture of DianaMH"
+                            class="bg-blue-100 shadow-md rounded-full h-7 w-7 object-cover">
+                        26.02.2024
+                    </div>
+                    <img src="../img/content/food2.png" alt="Picture of a boy eating food"
+                        class=" h-40 w-full w-3 mx-auto object-cover ring-green-500">
+                    <div class="bg-white py-1 rounded-b-md">
+                        <i class="fa-regular fa-heart fa-sm px-0.5 pl-4 "></i>
+                        <i class="fa-regular fa-comment fa-sm px-0.5"></i>
+                        <div class="flex flex-row">
+                            <p class="text-[12px] px-0.5 py-1 pl-4"><span class=" pr-1 font-bold">@DianaMH:</span>Lorem
+                                ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                                in aliquam odio. Suspendisse et turpis at turpis sagittis sagittis. Donec semper tellus
+                                et tortor dictum efficitur.</p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white min-h-52 w-140 m-4 shadow-md rounded-lg w-60">
+                    <div class="bg-white rounded-t-md p-2 flex justify-between items-center text-xs">
+                        <img src="../img/profile/man5.png" alt="profile picture of Sk8rBoy"
+                            class="bg-blue-100 shadow-md rounded-full h-7 w-7 object-cover">
+                        01.04.2024
+                    </div>
+                    <img src="../img/content/skate.png" alt="picture of a man doing a skateboard trick"
+                        class=" h-40 w-full w-3 mx-auto object-cover ring-green-500">
+                    <div class="bg-white py-1 rounded-b-md">
+                        <i class="fa-solid fa-heart fa-sm px-0.5 pl-4 text-red-600"></i>
+                        <i class="fa-regular fa-comment fa-sm px-0.5"></i>
+                        <div class="flex flex-row">
+                            <p class="text-[12px] px-0.5 py-1 pl-4"><span class=" pr-1 font-bold">@Sk8rBoy:</span>Lorem
+                                ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                                in aliquam odio. Suspendisse et turpis at turpis sagittis sagittis. Donec semper tellus
+                                et tortor dictum efficitur.</p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white min-h-52 w-140 m-4 shadow-md rounded-lg w-60">
+                    <div class="bg-white rounded-t-md p-2 flex justify-between items-center text-xs">
+                        <img src="../img/profile/man4.png" alt="profile picture of BillTM58"
+                            class="bg-blue-100 shadow-md rounded-full h-7 w-7 object-cover">
+                        11.02.2024
+                    </div>
+                    <img src="../img/content/fish.png"
+                        alt="Picture of a older man and his grandson smiling, while showing a fish"
+                        class=" h-40 w-full w-3 mx-auto object-cover ring-green-500">
+                    <div class="bg-white py-1 rounded-b-md">
+                        <i class="fa-solid fa-heart fa-sm px-0.5 pl-4 text-red-600"></i>
+                        <i class="fa-regular fa-comment fa-sm px-0.5"></i>
+                        <div class="flex flex-row">
+                            <p class="text-[12px] px-0.5 py-1 pl-4"><span class=" pr-1 font-bold">@BillTM58:</span>Lorem
+                                ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                                in aliquam odio. Suspendisse et turpis at turpis sagittis sagittis. Donec semper tellus
+                                et tortor dictum efficitur.</p>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+            </div>
+        </div>
+
+
     </main>
-  </body>
 
-  <script type="module" src="../js/pages/feed.js"></script>
+    <!-- script burger meny -->
+    <script src="../js/script.js"></script>
+</body>
+
+
 </html>
